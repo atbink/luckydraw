@@ -17,6 +17,8 @@
 
 :root {
   color-scheme: dark;
+  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --bg-obsidian: #08090C;
   --bg-panel: #151319;
   --burgundy: #4A101B;
