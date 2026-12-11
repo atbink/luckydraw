@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #08090C;
+  --color-panel: #151319;
+  --color-panel-elevated: #1C1821;
+  --color-burgundy: #4A101B;
+  --color-velvet: #651B2A;
+  --color-gold: #D8B66A;
+  --color-gold-highlight: #F4D995;
+  --color-ivory: #F7F1E5;
+  --color-muted: #A7A0A0;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #08090C;
+  --bg-panel: #151319;
+  --burgundy: #4A101B;
+  --velvet: #651B2A;
+  --gold: #D8B66A;
+  --gold-highlight: #F4D995;
+  --ivory: #F7F1E5;
+  --muted: #A7A0A0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #08090C;
+  color: #F7F1E5;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0B10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 182, 106, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 182, 106, 0.5);
+}
+
+/* Luxury utility classes */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F4D995 0%, #D8B66A 48%, #B58E43 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-button-bg {
+  background: linear-gradient(135deg, #F6E2A8 0%, #DFBC70 52%, #B88E3F 100%);
+  box-shadow: 0 8px 26px rgba(216, 182, 106, 0.28), inset 0 1px 0 rgba(255, 252, 235, 0.65);
+}
+
+.gold-button-bg:hover {
+  background: linear-gradient(135deg, #FBE9B8 0%, #E7C77E 52%, #C79D4E 100%);
+  box-shadow: 0 10px 32px rgba(216, 182, 106, 0.4), inset 0 1px 0 rgba(255, 252, 235, 0.75);
+}
+
+.burgundy-pill-bg {
+  background: linear-gradient(90deg, #6E1C2D 0%, #4A101B 68%, rgba(74, 16, 27, 0.25) 100%);
+}
+
+.luxury-card {
+  background: linear-gradient(180deg, rgba(24, 20, 29, 0.94) 0%, rgba(14, 12, 18, 0.98) 100%);
+  border: 1px solid rgba(216, 182, 106, 0.2);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(244, 217, 149, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.gold-plaque {
+  background: linear-gradient(145deg, #FCE8B2 0%, #E5C172 28%, #C89B45 62%, #F3D58E 100%);
+  box-shadow:
+    0 0 80px rgba(216, 182, 106, 0.42),
+    0 28px 60px rgba(0, 0, 0, 0.78),
+    inset 0 2px 4px rgba(255, 252, 235, 0.85),
+    inset 0 -4px 10px rgba(92, 62, 14, 0.52);
+}
+
+/* Stage cinematic animations */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-90px) translateX(14px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10%) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes revealScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 16s linear infinite;
+}
+
+.animate-fast-spin {
+  animation: slowSpin 4.5s linear infinite;
+}
+
+.animate-reverse-spin {
+  animation: slowSpinReverse 22s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: floatSparkle 7s ease-in-out infinite;
+}
+
+.animate-confetti {
+  animation: confettiFall 7.5s linear infinite;
+}
+
+.animate-reveal-in {
+  animation: revealScaleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin,
+  .animate-fast-spin,
+  .animate-reverse-spin,
+  .animate-pulse-glow,
+  .animate-sparkle,
+  .animate-confetti,
+  .animate-reveal-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
