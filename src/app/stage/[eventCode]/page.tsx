@@ -120,8 +120,20 @@ export default function StageDisplayPage({
     };
   }, [supabaseReady, eventCode, fetchLatestStageState]);
 
-  const effectivePayload =
-    supabaseReady && livePayload ? livePayload : { ...stagePayload, event_code: eventCode };
+  const cleanStandbyFallback: StagePublicPayload = {
+    version: 1,
+    event_code: eventCode,
+    state: "standby",
+    prize_name: "",
+    standby_headline: "BERSIAP UNTUK PENGUNDIAN",
+    standby_subheadline: "Malam Puncak Undian Berhadiah",
+    clean_stage: false,
+    updated_at: new Date().toISOString(),
+  };
+
+  const effectivePayload = supabaseReady
+    ? livePayload || cleanStandbyFallback
+    : { ...stagePayload, event_code: eventCode };
   const effectiveConnected = supabaseReady ? liveConnected : realtimeConnected;
 
   const triggerState = (state: StageDisplayState) => {

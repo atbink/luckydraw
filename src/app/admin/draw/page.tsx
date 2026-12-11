@@ -435,17 +435,27 @@ export default function DrawPage() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => updateStagePayload({ clean_stage: !stagePayload.clean_stage })}
-                className={`shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                  stagePayload.clean_stage
-                    ? "border-[#D8B66A] bg-[#4A101B] text-[#F4D995]"
-                    : "border-white/15 bg-[#0E0C12] text-[#A7A0A0] hover:text-[#F7F1E5]"
-                }`}
-              >
-                Clean Stage: {stagePayload.clean_stage ? "ON" : "OFF"}
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={returnStageToStandby}
+                  className="whitespace-nowrap rounded-xl border border-[#D8B66A]/25 bg-[#0E0C12] px-3 py-1.5 text-xs font-medium text-[#F4D995] transition hover:border-[#D8B66A]/60"
+                  title="Kembalikan layar panggung ke mode Standby"
+                >
+                  Standby
+                </button>
+                <button
+                  type="button"
+                  onClick={() => updateStagePayload({ clean_stage: !stagePayload.clean_stage })}
+                  className={`shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                    stagePayload.clean_stage
+                      ? "border-[#D8B66A] bg-[#4A101B] text-[#F4D995]"
+                      : "border-white/15 bg-[#0E0C12] text-[#A7A0A0] hover:text-[#F7F1E5]"
+                  }`}
+                >
+                  Clean Stage: {stagePayload.clean_stage ? "ON" : "OFF"}
+                </button>
+              </div>
             </div>
 
             <StageScreen
