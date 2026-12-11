@@ -358,9 +358,27 @@ export function PrototypeStoreProvider({ children }: { children: React.ReactNode
   }, [supabaseMode]);
 
   useEffect(() => {
-    if (supabaseMode) {
-      hydrateFromSupabase();
-    }
+    if (!supabaseMode) return;
+    hydrateFromSupabase();
+
+    const supabase = createSupabaseBrowserClient();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") {
+        hydrateFromSupabase();
+      } else if (event === "SIGNED_OUT") {
+        setParticipants([]);
+        setPrizes([]);
+        setWinners([]);
+        setAuditLogs([]);
+        setActiveSession(null);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, [supabaseMode, hydrateFromSupabase]);
 
   const appendAudit = useCallback(
